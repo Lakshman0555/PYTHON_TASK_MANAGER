@@ -1,0 +1,35 @@
+{% load static %}
+<html>
+<head>
+    <title>Task Manager</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Task Manager 🚀</h1>
+
+    <form method="POST" action="{% url 'add_task' %}">
+        {% csrf_token %}
+        
+        <input type="text" name="title" placeholder="Enter task title" required>
+        <input type="text" name="description" placeholder="Enter description" required>
+        
+        <button>Add Task</button>
+    </form>
+
+    {% for task in tasks %}
+        <div class="task">
+            <h3>{{ task.title }}</h3>
+            <p>{{ task.description }}</p>
+        </div>
+    {% empty %}
+        <p class="empty">No tasks available</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
